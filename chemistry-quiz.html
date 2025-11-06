@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Practice Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .question-card {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: #28a745;
+            color: white;
+        }
+
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #dc3545;
+            color: white;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .next-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .category-selector {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .category-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .category-btn {
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+        }
+
+        .category-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .category-btn.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .difficulty-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .difficulty-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .difficulty-btn.easy { border-color: #28a745; }
+        .difficulty-btn.medium { border-color: #ffc107; }
+        .difficulty-btn.hard { border-color: #dc3545; }
+
+        .difficulty-btn.active.easy { background: #28a745; color: white; }
+        .difficulty-btn.active.medium { background: #ffc107; color: white; }
+        .difficulty-btn.active.hard { background: #dc3545; color: white; }
+
+        .timer-display {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .timer-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .timer-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            border-radius: 5px;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .review-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .review-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            background: white;
+        }
+
+        .review-item.correct {
+            border-left-color: #28a745;
+        }
+
+        .controls-section {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .review-btn {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .save-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .category-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .controls-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Chemistry Practice</h1>
+            <p>Master your chemical formulas and nomenclature!</p>
+        </div>
+
+        <div class="category-selector">
+            <h3 style="margin-bottom: 15px; text-align: center; color: #333;">Choose Topics & Difficulty</h3>
+            <div class="category-buttons">
+                <button class="category-btn active" data-category="all">All Topics</button>
+                <button class="category-btn" data-category="formulas">Chemical Formulas</button>
+                <button class="category-btn" data-category="ionic">Ionic Compounds</button>
+                <button class="category-btn" data-category="covalent">Covalent Compounds</button>
+                <button class="category-btn" data-category="nomenclature">Nomenclature</button>
+                <button class="category-btn" data-category="lewis">Lewis Structures</button>
+                <button class="category-btn" data-category="polyatomic">Polyatomic Ions</button>
+            </div>
+            <div class="difficulty-selector">
+                <button class="difficulty-btn easy active" data-difficulty="easy">Easy</button>
+                <button class="difficulty-btn medium" data-difficulty="medium">Medium</button>
+                <button class="difficulty-btn hard" data-difficulty="hard">Hard</button>
+            </div>
+        </div>
+
+        <div class="timer-controls">
+            <button class="timer-btn" data-timer="30">30s Timer</button>
+            <button class="timer-btn" data-timer="60">60s Timer</button>
+            <button class="timer-btn active" data-timer="none">No Timer</button>
+        </div>
+
+        <div class="timer-display" id="timerDisplay" style="display: none;">⏱️ <span id="timeLeft">30</span>s</div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="questionCount">0</div>
+                <div class="stat-label">Questions</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="correctCount">0</div>
+                <div class="stat-label">Correct</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="accuracy">0%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-number" id="questionNumber">Question 1</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <div id="feedbackContainer"></div>
+        </div>
+
+        <div class="controls-section">
+            <button class="next-btn" id="nextBtn" disabled>Next Question</button>
+            <button class="control-btn review-btn" id="reviewBtn" style="display: none;">Review Mistakes</button>
+            <button class="control-btn reset-btn" id="resetBtn">Reset Quiz</button>
+            <button class="control-btn save-btn" id="saveBtn">Save Progress</button>
+        </div>
+
+        <div class="review-section" id="reviewSection" style="display: none;">
+            <h3>Review Your Answers</h3>
+            <div id="reviewContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // Chemical Formulas - Easy
+            {id: "Q001", q: "A set of chemical symbols showing the elements present in a compound and their relative proportions is called a what?", a: "A chemical formula", category: "formulas", difficulty: "easy", explanation: "A chemical formula uses element symbols and numbers to show what elements are in a compound and how many atoms of each element are present."},
+            
+            // Ionic Compounds - Easy to Hard
+            {id: "Q002", q: "Ionic compounds are created by what process between a metal and a non-metal?", a: "The transfer of valence electrons", category: "ionic", difficulty: "easy", explanation: "In ionic bonding, metals lose electrons to become positive ions (cations) and nonmetals gain electrons to become negative ions (anions)."},
+            {id: "Q003", q: "The neutral structure formed when cations and anions bond in an ionic compound is often called a what?", a: "Crystal lattice", category: "ionic", difficulty: "medium", explanation: "Ions arrange themselves in a repeating 3D pattern called a crystal lattice, where positive and negative charges are balanced."},
+            {id: "Q025", q: "Write the formula for Sodium chloride.", a: "NaCl", category: "ionic", difficulty: "easy", explanation: "Na⁺ (charge +1) and Cl⁻ (charge -1) combine in a 1:1 ratio to form neutral NaCl."},
+            {id: "Q026", q: "Write the formula for Calcium chloride.", a: "CaCl₂", category: "ionic", difficulty: "medium", explanation: "Ca²⁺ (charge +2) needs two Cl⁻ ions (each -1) to balance the charge: Ca²⁺ + 2Cl⁻ → CaCl₂"},
+            {id: "Q035", q: "Write the formula for Aluminum oxide.", a: "Al₂O₃", category: "ionic", difficulty: "hard", explanation: "Al³⁺ and O²⁻ need to balance charges: 2 Al³⁺ (total +6) + 3 O²⁻ (total -6) = Al₂O₃"},
+
+            // Covalent Compounds - Easy to Hard
+            {id: "Q004", q: "Molecular compounds are formed when two or more non-metal atoms bond by what process?", a: "Sharing valence electrons", category: "covalent", difficulty: "easy", explanation: "Covalent bonds form when nonmetal atoms share electrons to achieve stable electron configurations."},
+            {id: "Q005", q: "A bond formed by shared valence electrons between two nonmetal atoms is specifically called a what?", a: "Covalent bond", category: "covalent", difficulty: "easy", explanation: "Covalent bonds involve the sharing of electron pairs between atoms, creating molecules."},
+            {id: "Q075", q: "What is the molecular formula for Carbon dioxide?", a: "CO₂", category: "covalent", difficulty: "easy", explanation: "Carbon dioxide has one carbon atom and two oxygen atoms, written as CO₂."},
+            {id: "Q076", q: "What is the name for N₂O₅?", a: "Dinitrogen pentoxide", category: "covalent", difficulty: "medium", explanation: "N₂O₅: 'di-' means 2 nitrogen atoms, 'pent-' means 5 oxygen atoms, with '-oxide' ending."},
+            {id: "Q083", q: "Write the formula for Tetraphosphorus decoxide.", a: "P₄O₁₀", category: "covalent", difficulty: "hard", explanation: "Tetra- = 4 phosphorus atoms, deca- = 10 oxygen atoms, giving P₄O₁₀."},
+
+            // Nomenclature - Easy to Hard
+            {id: "Q017", q: "How are simple cations named?", a: "Element name followed by the word \"ion\"", category: "nomenclature", difficulty: "easy", explanation: "Simple metal cations keep their element name: Na⁺ is 'sodium ion', Ca²⁺ is 'calcium ion'."},
+            {id: "Q018", q: "How are monatomic anions named?", a: "Drop the element name ending and add \"ide\"", category: "nomenclature", difficulty: "easy", explanation: "Nonmetal anions change their ending: Cl⁻ becomes 'chloride', O²⁻ becomes 'oxide'."},
+            {id: "Q036", q: "What is required when naming transition metals that may have multiple possible charges?", a: "A Roman numeral to denote the charge", category: "nomenclature", difficulty: "medium", explanation: "Transition metals can have different charges, so we use Roman numerals: Fe²⁺ is Iron(II), Fe³⁺ is Iron(III)."},
+            {id: "Q071", q: "What rule applies to the prefix \"mono-\" when naming binary covalent compounds?", a: "Never use mono- on the first element", category: "nomenclature", difficulty: "hard", explanation: "In molecular compounds, we don't use 'mono-' for the first element: CO is 'carbon monoxide', not 'monocarbon monoxide'."},
+
+            // Lewis Structures - Medium to Hard
+            {id: "Q091", q: "What does a Lewis structure represent using dots?", a: "The valence electrons of an atom", category: "lewis", difficulty: "medium", explanation: "Lewis structures use dots around element symbols to show valence electrons and how they're shared or transferred in bonding."},
+            {id: "Q092", q: "In a Lewis structure, what represents a pair of shared electrons (a covalent bond)?", a: "A dash (or a line)", category: "lewis", difficulty: "medium", explanation: "A single line (dash) represents two shared electrons forming a covalent bond between atoms."},
+            {id: "Q095", q: "What is the first step when drawing a Lewis structure?", a: "Determine the total number of valence electrons", category: "lewis", difficulty: "medium", explanation: "Count all valence electrons from all atoms in the molecule - this determines how many electrons you have to work with."},
+            {id: "Q013", q: "What term describes the condition when more than one valid Lewis structure can be written for a particular molecule?", a: "Resonance", category: "lewis", difficulty: "hard", explanation: "Resonance occurs when electrons can be arranged in multiple valid ways, and the actual structure is an average of all possibilities."},
+
+            // Polyatomic Ions - Medium to Hard
+            {id: "Q056", q: "What is a polyatomic ion?", a: "An ion containing multiple atoms covalently bonded together", category: "polyatomic", difficulty: "medium", explanation: "Polyatomic ions are groups of atoms that are covalently bonded and carry an overall charge, like SO₄²⁻ (sulfate)."},
+            {id: "Q060", q: "What is the formula and charge for the Ammonium ion?", a: "NH₄⁺, +1", category: "polyatomic", difficulty: "medium", explanation: "Ammonium (NH₄⁺) is one of the few common polyatomic cations, with nitrogen bonded to four hydrogens."},
+            {id: "Q061", q: "What is the formula and charge for the Phosphate ion?", a: "PO₄³⁻, –3", category: "polyatomic", difficulty: "medium", explanation: "Phosphate (PO₄³⁻) has phosphorus in the center bonded to four oxygen atoms with an overall -3 charge."},
+            {id: "Q058", q: "When multiple polyatomic ions are needed in a formula (e.g., Al(NO₃)₃), what must be used?", a: "Parentheses", category: "polyatomic", difficulty: "hard", explanation: "Parentheses show that the entire polyatomic ion is multiplied: Al(NO₃)₃ means one Al³⁺ and three NO₃⁻ ions."},
+
+            // Additional questions from original set, categorized
+            {id: "Q006", q: "What type of compound contains only non-metals?", a: "Molecular compound", category: "formulas", difficulty: "easy", explanation: "Compounds made entirely of nonmetals form molecular (covalent) compounds through electron sharing."},
+            {id: "Q007", q: "What rule guides bonding in atoms and states that elements attempt to achieve a full set of valence electrons?", a: "The octet rule", category: "formulas", difficulty: "medium", explanation: "Most atoms are stable when they have 8 valence electrons (like noble gases), so they bond to achieve this configuration."},
+            {id: "Q008", q: "An atom that has lost electrons results in what type of charged particle?", a: "A positive ion or cation", category: "ionic", difficulty: "easy", explanation: "When an atom loses electrons, it has more protons than electrons, giving it a positive charge (cation)."},
+            {id: "Q009", q: "An atom that has gained electrons results in what type of charged particle?", a: "A negative ion or anion", category: "ionic", difficulty: "easy", explanation: "When an atom gains electrons, it has more electrons than protons, giving it a negative charge (anion)."},
+            {id: "Q023", q: "Based on the periodic table, what charge does a Group 1 element like Na form?", a: "+1", category: "ionic", difficulty: "medium", explanation: "Group 1 elements have 1 valence electron, which they lose to achieve a stable octet, forming +1 cations."},
+
+            // Add more questions to reach a good variety
+            {id: "Q027", q: "Write the name for K₂S.", a: "Potassium sulfide", category: "nomenclature", difficulty: "easy", explanation: "K⁺ is potassium ion, S²⁻ is sulfide ion, so K₂S is potassium sulfide."},
+            {id: "Q043", q: "Write the name for CuCl₂.", a: "Copper (II) chloride", category: "nomenclature", difficulty: "medium", explanation: "Cu can be +1 or +2. With two Cl⁻ ions, Cu must be +2, so it's Copper(II) chloride."},
+            {id: "Q072", q: "What ending does the second element in a molecular compound always receive?", a: "-ide ending", category: "covalent", difficulty: "medium", explanation: "In binary molecular compounds, the second element always gets an -ide ending: CO₂ is carbon dioxide."},
+            {id: "Q073", q: "What is the prefix for 2 atoms?", a: "Di-", category: "covalent", difficulty: "easy", explanation: "Greek prefixes: mono-1, di-2, tri-3, tetra-4, penta-5, hexa-6, hepta-7, octa-8, nona-9, deca-10."},
+            {id: "Q093", q: "How many valence electrons does Carbon have?", a: "Four (4)", category: "lewis", difficulty: "easy", explanation: "Carbon is in Group 14, so it has 4 valence electrons and can form 4 covalent bonds."},
+            {id: "Q094", q: "How many valence electrons does Chlorine have?", a: "Seven (7)", category: "lewis", difficulty: "easy", explanation: "Chlorine is in Group 17 (halogens), so it has 7 valence electrons and needs 1 more to complete its octet."}
+        ];
+
+        let gameState = {
+            currentCategory: 'all',
+            currentDifficulty: 'easy',
+            timerDuration: null,
+            timerInterval: null,
+            timeLeft: 0,
+            stats: {
+                total: 0,
+                correct: 0,
+                answered: false,
+                wrongAnswers: []
+            },
+            currentQuestion: null,
+            availableQuestions: [],
+            sessionData: {
+                questionsAsked: [],
+                startTime: null
+            }
+        };
+
+        // Enhanced function to format chemical formulas
+        function formatChemicalFormula(text) {
+            return text
+                .replace(/([A-Z][a-z]?)(\d+)/g, '$1<sub>$2</sub>')
+                .replace(/\^(\d+[\+\-])/g, '<sup>$1</sup>')
+                .replace(/(\d+)[\+\-]/g, '<sup>$1</sup>');
+        }
+
+        // Filter questions based on category and difficulty
+        function getFilteredQuestions() {
+            return questions.filter(q => {
+                const categoryMatch = gameState.currentCategory === 'all' || q.category === gameState.currentCategory;
+                const difficultyMatch = q.difficulty === gameState.currentDifficulty;
+                return categoryMatch && difficultyMatch;
+            });
+        }
+
+        // Initialize available questions
+        function initializeQuestions() {
+            gameState.availableQuestions = getFilteredQuestions();
+            if (gameState.availableQuestions.length === 0) {
+                gameState.availableQuestions = questions.filter(q => q.difficulty === 'easy');
+            }
+        }
+
+        // Timer functions
+        function startTimer() {
+            if (!gameState.timerDuration) return;
+            
+            gameState.timeLeft = gameState.timerDuration;
+            document.getElementById('timerDisplay').style.display = 'block';
+            updateTimerDisplay();
+            
+            gameState.timerInterval = setInterval(() => {
+                gameState.timeLeft--;
+                updateTimerDisplay();
+                
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    timeUp();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+                gameState.timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timeLeft');
+            display.textContent = gameState.timeLeft;
+            
+            if (gameState.timeLeft <= 10) {
+                display.style.color = '#dc3545';
+            } else {
+                display.style.color = '#667eea';
+            }
+        }
+
+        function timeUp() {
+            if (gameState.stats.answered) return;
+            
+            gameState.stats.answered = true;
+            gameState.stats.total++;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                if (opt.textContent === gameState.currentQuestion.a) {
+                    opt.classList.add('correct');
+                }
+            });
+
+            const wrongAnswer = {
+                question: gameState.currentQuestion.q,
+                correct: gameState.currentQuestion.a,
+                selected: 'Time Up!',
+                explanation: gameState.currentQuestion.explanation
+            };
+            gameState.stats.wrongAnswers.push(wrongAnswer);
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback incorrect';
+            feedback.innerHTML = `⏰ Time's up! The correct answer is: <strong>${gameState.currentQuestion.a}</strong>`;
+            document.getElementById('feedbackContainer').appendChild(feedback);
+
+            updateStats();
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        // Shuffle function
+        function shuffle(array) {
+            const newArr = [...array];
+            for (let i = newArr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+            }
+            return newArr;
+        }
+
+        // Generate wrong answers
+        function generateWrongAnswers(correctAnswer, allAnswers) {
+            const wrong = allAnswers.filter(a => a !== correctAnswer);
+            const shuffled = shuffle(wrong);
+            return shuffled.slice(0, 3);
+        }
+
+        // Load question
+        function loadQuestion() {
+            gameState.stats.answered = false;
+            document.getElementById('nextBtn').disabled = true;
+            document.getElementById('feedbackContainer').innerHTML = '';
+            stopTimer();
+
+            if (gameState.availableQuestions.length === 0) {
+                initializeQuestions();
+            }
+
+            gameState.currentQuestion = gameState.availableQuestions[Math.floor(Math.random() * gameState.availableQuestions.length)];
+            
+            const allAnswers = gameState.availableQuestions.map(q => q.a);
+            const wrongAnswers = generateWrongAnswers(gameState.currentQuestion.a, allAnswers);
+            const allOptions = shuffle([gameState.currentQuestion.a, ...wrongAnswers]);
+
+            document.getElementById('questionNumber').textContent = `Question ${gameState.stats.total + 1}`;
+            
+            const questionText = formatChemicalFormula(gameState.currentQuestion.q);
+            document.getElementById('questionText').innerHTML = questionText;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            allOptions.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = formatChemicalFormula(option);
+                div.onclick = () => selectAnswer(option, div);
+                container.appendChild(div);
+            });
+
+            startTimer();
+        }
+
+        // Select answer
+        function selectAnswer(selected, element) {
+            if (gameState.stats.answered) return;
+
+            stopTimer();
+            gameState.stats.answered = true;
+            gameState.stats.total++;
+
+            const isCorrect = selected === gameState.currentQuestion.a;
+            if (isCorrect) {
+                gameState.stats.correct++;
+            } else {
+                const wrongAnswer = {
+                    question: gameState.currentQuestion.q,
+                    correct: gameState.currentQuestion.a,
+                    selected: selected,
+                    explanation: gameState.currentQuestion.explanation
+                };
+                gameState.stats.wrongAnswers.push(wrongAnswer);
+            }
+
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                if (opt.innerHTML === formatChemicalFormula(gameState.currentQuestion.a) || opt.textContent === gameState.currentQuestion.a) {
+                    opt.classList.add('correct');
+                } else if (opt === element && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            const feedback = document.createElement('div');
+            feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.innerHTML = isCorrect 
+                ? '✓ Correct! Well done!' 
+                : `✗ Incorrect. The correct answer is: <strong>${formatChemicalFormula(gameState.currentQuestion.a)}</strong>`;
+            document.getElementById('feedbackContainer').appendChild(feedback);
+
+            // Add explanation
+            if (gameState.currentQuestion.explanation) {
+                const explanation = document.createElement('div');
+                explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>💡 Explanation:</strong> ${formatChemicalFormula(gameState.currentQuestion.explanation)}`;
+                document.getElementById('feedbackContainer').appendChild(explanation);
+            }
+
+            updateStats();
+            document.getElementById('nextBtn').disabled = false;
+            
+            // Show review button if there are wrong answers
+            if (gameState.stats.wrongAnswers.length > 0) {
+                document.getElementById('reviewBtn').style.display = 'inline-block';
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('questionCount').textContent = gameState.stats.total;
+            document.getElementById('correctCount').textContent = gameState.stats.correct;
+            const accuracy = gameState.stats.total > 0 ? Math.round((gameState.stats.correct / gameState.stats.total) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            
+            const progress = gameState.stats.total > 0 ? Math.min((gameState.stats.total / 20) * 100, 100) : 0;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Show review section
+        function showReview() {
+            const reviewSection = document.getElementById('reviewSection');
+            const reviewContainer = document.getElementById('reviewContainer');
+            
+            reviewContainer.innerHTML = '';
+            
+            gameState.stats.wrongAnswers.forEach((item, index) => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                reviewItem.innerHTML = `
+                    <strong>Q:</strong> ${formatChemicalFormula(item.question)}<br>
+                    <strong>Your answer:</strong> ${formatChemicalFormula(item.selected)}<br>
+                    <strong>Correct answer:</strong> ${formatChemicalFormula(item.correct)}<br>
+                    <strong>Explanation:</strong> ${formatChemicalFormula(item.explanation)}
+                `;
+                reviewContainer.appendChild(reviewItem);
+            });
+            
+            reviewSection.style.display = 'block';
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const progressData = {
+                stats: gameState.stats,
+                settings: {
+                    category: gameState.currentCategory,
+                    difficulty: gameState.currentDifficulty,
+                    timer: gameState.timerDuration
+                },
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('chemistryQuizProgress', JSON.stringify(progressData));
+            
+            const saveBtn = document.getElementById('saveBtn');
+            const originalText = saveBtn.textContent;
+            saveBtn.textContent = '✓ Saved!';
+            saveBtn.style.background = '#28a745';
+            setTimeout(() => {
+                saveBtn.textContent = originalText;
+                saveBtn.style.background = '#28a745';
+            }, 2000);
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('chemistryQuizProgress');
+            if (saved) {
+                const data = JSON.parse(saved);
+                if (confirm('Load saved progress?')) {
+                    gameState.stats = data.stats;
+                    gameState.currentCategory = data.settings.category;
+                    gameState.currentDifficulty = data.settings.difficulty;
+                    gameState.timerDuration = data.settings.timer;
+                    
+                    // Update UI
+                    updateCategoryButtons();
+                    updateDifficultyButtons();
+                    updateTimerButtons();
+                    updateStats();
+                    initializeQuestions();
+                }
+            }
+        }
+
+        // Reset quiz
+        function resetQuiz() {
+            if (confirm('Reset all progress?')) {
+                stopTimer();
+                gameState.stats = {
+                    total: 0,
+                    correct: 0,
+                    answered: false,
+                    wrongAnswers: []
+                };
+                document.getElementById('reviewSection').style.display = 'none';
+                document.getElementById('reviewBtn').style.display = 'none';
+                document.getElementById('timerDisplay').style.display = 'none';
+                updateStats();
+                initializeQuestions();
+                loadQuestion();
+            }
+        }
+
+        // Update button states
+        function updateCategoryButtons() {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === gameState.currentCategory) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function updateDifficultyButtons() {
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.difficulty === gameState.currentDifficulty) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function updateTimerButtons() {
+            document.querySelectorAll('.timer-btn').forEach(btn => {
+                btn.classList.remove('active');
+                const timerValue = btn.dataset.timer === 'none' ? null : parseInt(btn.dataset.timer);
+                if (timerValue === gameState.timerDuration) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    gameState.currentCategory = btn.dataset.category;
+                    updateCategoryButtons();
+                    initializeQuestions();
+                    loadQuestion();
+                });
+            });
+
+            // Difficulty buttons
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    gameState.currentDifficulty = btn.dataset.difficulty;
+                    updateDifficultyButtons();
+                    initializeQuestions();
+                    loadQuestion();
+                });
+            });
+
+            // Timer buttons
+            document.querySelectorAll('.timer-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    gameState.timerDuration = btn.dataset.timer === 'none' ? null : parseInt(btn.dataset.timer);
+                    updateTimerButtons();
+                    if (!gameState.timerDuration) {
+                        document.getElementById('timerDisplay').style.display = 'none';
+                        stopTimer();
+                    }
+                });
+            });
+
+            // Control buttons
+            document.getElementById('nextBtn').onclick = loadQuestion;
+            document.getElementById('resetBtn').onclick = resetQuiz;
+            document.getElementById('reviewBtn').onclick = showReview;
+            document.getElementById('saveBtn').onclick = saveProgress;
+
+            // Initialize
+            initializeQuestions();
+            loadProgress();
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
