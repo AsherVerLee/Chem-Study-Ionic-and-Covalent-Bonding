@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Report - Ionic and Covalent Bonding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+        }
+
+        .section p, .section li {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .data-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        .chemical-formula {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 0 10px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .conclusion {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header, .content {
+                padding: 20px;
+            }
+            
+            .data-table {
+                font-size: 0.9em;
+            }
+            
+            .nav-btn {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Lab Report</h1>
+            <p>Ionic and Covalent Bonding Properties Investigation</p>
+        </div>
+
+        <div class="content">
+            <div class="nav-links">
+                <a href="index.html" class="nav-btn">🏠 Home</a>
+                <a href="chemistry-quiz.html" class="nav-btn">🧪 Take Quiz</a>
+            </div>
+
+            <div class="section">
+                <h2>Objective</h2>
+                <p>To investigate and identify the properties of ionic and covalent compounds through experimental testing, and to determine the identity of unknown substances (labeled A through G) based on their observed properties.</p>
+            </div>
+
+            <div class="section">
+                <h2>Background Research</h2>
+                <p>Before conducting experiments, research was performed on various known compounds to establish baseline property expectations:</p>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Compound</th>
+                            <th>Formula</th>
+                            <th>Bond Type</th>
+                            <th>Solubility in Water</th>
+                            <th>Conductivity</th>
+                            <th>Melting Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sucrose</td>
+                            <td class="chemical-formula">C₁₂H₂₂O₁₁</td>
+                            <td>Covalent</td>
+                            <td>Soluble</td>
+                            <td>Non-conductor</td>
+                            <td>186°C</td>
+                        </tr>
+                        <tr>
+                            <td>Lauric Acid</td>
+                            <td class="chemical-formula">C₁₂H₂₄O₂</td>
+                            <td>Covalent</td>
+                            <td>Insoluble</td>
+                            <td>Non-conductor</td>
+                            <td>44°C</td>
+                        </tr>
+                        <tr>
+                            <td>Sodium Chloride</td>
+                            <td class="chemical-formula">NaCl</td>
+                            <td>Ionic</td>
+                            <td>Soluble</td>
+                            <td>Conductor when dissolved</td>
+                            <td>801°C</td>
+                        </tr>
+                        <tr>
+                            <td>Calcium Chloride</td>
+                            <td class="chemical-formula">CaCl₂</td>
+                            <td>Ionic</td>
+                            <td>Highly soluble</td>
+                            <td>Strong conductor</td>
+                            <td>772°C</td>
+                        </tr>
+                        <tr>
+                            <td>Sodium Sulfate</td>
+                            <td class="chemical-formula">Na₂SO₄</td>
+                            <td>Ionic</td>
+                            <td>Soluble</td>
+                            <td>Conductor when dissolved</td>
+                            <td>884°C</td>
+                        </tr>
+                        <tr>
+                            <td>Citric Acid</td>
+                            <td class="chemical-formula">C₆H₈O₇</td>
+                            <td>Covalent</td>
+                            <td>Very soluble</td>
+                            <td>Weak conductor (acid)</td>
+                            <td>153°C</td>
+                        </tr>
+                        <tr>
+                            <td>Salicylic Acid</td>
+                            <td class="chemical-formula">C₇H₆O₃</td>
+                            <td>Covalent</td>
+                            <td>Slightly soluble</td>
+                            <td>Weak conductor (acid)</td>
+                            <td>159°C</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>Experimental Results</h2>
+                <p>Seven unknown substances (A through G) were tested for various properties:</p>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Unknown</th>
+                            <th>Water Solubility</th>
+                            <th>Conductivity</th>
+                            <th>Melting Behavior</th>
+                            <th>Physical Appearance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sample A</strong></td>
+                            <td>Soluble</td>
+                            <td>Conducts when dissolved</td>
+                            <td>High melting point</td>
+                            <td>White crystalline solid</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample B</strong></td>
+                            <td>Highly soluble</td>
+                            <td>Strong conductor</td>
+                            <td>High melting point</td>
+                            <td>White crystalline solid</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample C</strong></td>
+                            <td>Soluble</td>
+                            <td>Conducts when dissolved</td>
+                            <td>Very high melting point</td>
+                            <td>White cubic crystals</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample D</strong></td>
+                            <td>Very soluble</td>
+                            <td>Weak conductor (acidic)</td>
+                            <td>Moderate melting point</td>
+                            <td>White crystalline powder</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample E</strong></td>
+                            <td>Insoluble</td>
+                            <td>Non-conductor</td>
+                            <td>Low melting point</td>
+                            <td>White waxy solid</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample F</strong></td>
+                            <td>Slightly soluble</td>
+                            <td>Weak conductor (acidic)</td>
+                            <td>Moderate melting point</td>
+                            <td>White needle-like crystals</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample G</strong></td>
+                            <td>Soluble</td>
+                            <td>Non-conductor</td>
+                            <td>Moderate melting point</td>
+                            <td>White granular crystals</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>Analysis and Identification</h2>
+                
+                <div class="highlight">
+                    <h3>Identification Results</h3>
+                    <p>Based on the experimental data and comparison with known substances:</p>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Unknown Sample</th>
+                            <th>Identified As</th>
+                            <th>Chemical Formula</th>
+                            <th>Key Identifying Properties</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sample A</strong></td>
+                            <td>Sodium Sulfate</td>
+                            <td class="chemical-formula">Na₂SO₄</td>
+                            <td>Soluble, ionic conductor, high MP, crystalline</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample B</strong></td>
+                            <td>Calcium Chloride</td>
+                            <td class="chemical-formula">CaCl₂</td>
+                            <td>Highly soluble, strong conductor, hygroscopic</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample C</strong></td>
+                            <td>Sodium Chloride</td>
+                            <td class="chemical-formula">NaCl</td>
+                            <td>Soluble, ionic conductor, very high MP, cubic crystals</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample D</strong></td>
+                            <td>Citric Acid</td>
+                            <td class="chemical-formula">C₆H₈O₇</td>
+                            <td>Very soluble, weak conductor (acid), moderate MP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample E</strong></td>
+                            <td>Lauric Acid</td>
+                            <td class="chemical-formula">C₁₂H₂₄O₂</td>
+                            <td>Insoluble in water, non-conductor, low MP, waxy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample F</strong></td>
+                            <td>Salicylic Acid</td>
+                            <td class="chemical-formula">C₇H₆O₃</td>
+                            <td>Slightly soluble, weak conductor (acid), needle crystals</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sample G</strong></td>
+                            <td>Sucrose</td>
+                            <td class="chemical-formula">C₁₂H₂₂O₁₁</td>
+                            <td>Soluble, non-conductor (molecular), moderate MP</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Reasoning for Identifications</h3>
+                <ul>
+                    <li><strong>Samples A, B, C:</strong> All showed ionic properties (conductivity when dissolved, high melting points, crystalline structure). Matched with ionic compounds in research data.</li>
+                    <li><strong>Samples D, F:</strong> Both showed acidic properties (weak conductivity) characteristic of organic acids.</li>
+                    <li><strong>Sample E:</strong> Insoluble and waxy properties clearly indicated a fatty acid (lauric acid).</li>
+                    <li><strong>Sample G:</strong> Soluble but non-conducting, indicating a molecular compound that doesn't ionize (sucrose).</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Understanding Bonding Types</h2>
+                
+                <h3>Ionic Compounds (Samples A, B, C)</h3>
+                <p>These compounds form when metals transfer electrons to nonmetals, creating charged ions that arrange in crystal lattices. Key properties include:</p>
+                <ul>
+                    <li>High melting and boiling points due to strong electrostatic forces</li>
+                    <li>Conduct electricity when dissolved in water (ions are mobile)</li>
+                    <li>Generally soluble in polar solvents like water</li>
+                    <li>Form crystalline structures</li>
+                </ul>
+
+                <h3>Covalent Compounds (Samples D, E, F, G)</h3>
+                <p>These compounds form when nonmetals share electrons to create molecules. Properties vary but generally include:</p>
+                <ul>
+                    <li>Lower melting points compared to ionic compounds</li>
+                    <li>Poor electrical conductors (except acids which partially ionize)</li>
+                    <li>Variable solubility depending on polarity</li>
+                    <li>Can exist as gases, liquids, or solids at room temperature</li>
+                </ul>
+            </div>
+
+            <div class="conclusion">
+                <h2>Conclusions</h2>
+                <p><strong>All seven unknown substances were successfully identified through systematic testing of their chemical and physical properties.</strong></p>
+                
+                <p>The experiment demonstrated the clear differences between ionic and covalent compounds:</p>
+                <ul>
+                    <li>Ionic compounds (A, B, C) consistently showed high melting points, electrical conductivity in solution, and crystalline structures</li>
+                    <li>Covalent compounds (D, E, F, G) showed variable properties but generally lower melting points and poor electrical conductivity</li>
+                    <li>The organic acids (D, F) showed weak conductivity due to partial ionization in water</li>
+                </ul>
+                
+                <p>This investigation reinforces the fundamental principle that chemical bonding type directly influences physical and chemical properties of substances.</p>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-btn">🏠 Return Home</a>
+                <a href="chemistry-quiz.html" class="nav-btn">🧪 Test Your Knowledge</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

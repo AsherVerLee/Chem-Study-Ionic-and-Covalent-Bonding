@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Study - Ionic and Covalent Bonding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-card p {
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 18px 35px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: #667eea;
+            color: white;
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .cta-btn.secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .stats-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            opacity: 0.8;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-btn {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Chemistry Study Hub</h1>
+            <p>Master ionic and covalent bonding through interactive learning. Practice chemical formulas, nomenclature, and Lewis structures with our comprehensive quiz system.</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>📚 Interactive Quiz</h3>
+                <p>Test your knowledge with over 30 carefully crafted questions covering chemical formulas, ionic compounds, covalent compounds, nomenclature, Lewis structures, and polyatomic ions.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🎯 Multiple Difficulty Levels</h3>
+                <p>Choose from Easy, Medium, and Hard questions to match your learning level. Progress from basic concepts to advanced chemical bonding principles.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>⏱️ Timed Challenges</h3>
+                <p>Optional timer modes (30s or 60s) to simulate exam conditions and improve your speed and accuracy under pressure.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>📊 Progress Tracking</h3>
+                <p>Monitor your performance with detailed statistics, accuracy tracking, and the ability to save and load your progress.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🔍 Review System</h3>
+                <p>Review your mistakes with detailed explanations for each question to understand concepts better and improve your knowledge.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>📱 Mobile Friendly</h3>
+                <p>Responsive design that works perfectly on desktop, tablet, and mobile devices. Study chemistry anywhere, anytime.</p>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Quiz Questions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Topic Categories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Difficulty Levels</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Free to Use</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-buttons">
+                <a href="chemistry-quiz.html" class="cta-btn">🚀 Start Quiz</a>
+                <a href="lab-report.html" class="cta-btn secondary">📋 View Lab Report</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 Chemistry Study Hub - Interactive Learning for Chemical Bonding</p>
+            <p>Developed for educational purposes • Open source on GitHub</p>
+        </div>
+    </div>
+</body>
+</html>
